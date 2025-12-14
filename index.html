@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+   <html lang="pt-BR">
+   <head>
+       <meta charset="UTF-8">
+       <meta name="viewport" content="width=device-width, initial-scale=1.0">
+       <title>Abrindo Marketinho...</title>
+       <style>
+           body {
+               font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+               display: flex;
+               justify-content: center;
+               align-items: center;
+               min-height: 100vh;
+               margin: 0;
+               background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+               color: white;
+               text-align: center;
+               padding: 20px;
+           }
+           .container {
+               max-width: 500px;
+           }
+           h1 { font-size: 2.5rem; margin-bottom: 1rem; }
+           .icon { font-size: 4rem; margin-bottom: 1rem; }
+           .message { font-size: 1.2rem; margin-bottom: 2rem; opacity: 0.9; }
+           .store-buttons {
+               display: flex;
+               gap: 1rem;
+               justify-content: center;
+               margin-top: 2rem;
+           }
+           .store-btn {
+               background: white;
+               color: #667eea;
+               padding: 12px 24px;
+               border-radius: 8px;
+               text-decoration: none;
+               font-weight: 600;
+               display: inline-block;
+               transition: transform 0.2s;
+           }
+           .store-btn:hover { transform: scale(1.05); }
+       </style>
+   </head>
+   <body>
+       <div class="container">
+           <div class="icon">🛒</div>
+           <h1>Abrindo Marketinho...</h1>
+           <p class="message">Redirecionando para o app...</p>
+           <p id="status">Se o app não abrir automaticamente, instale-o na Play Store:</p>
+           <div class="store-buttons">
+               <a href="https://play.google.com/store" class="store-btn">
+                   📱 Play Store
+               </a>
+           </div>
+       </div>
+
+       <script>
+           // Extrai o código do link (ex: /ABC123)
+           const shareId = window.location.pathname.replace('/', '').replace('marketinho-links/', '');
+           
+           if (shareId) {
+               // Tenta abrir o app
+               window.location.href = `marketinho://shared/${shareId}`;
+               
+               // Atualiza mensagem
+               document.getElementById('status').innerHTML = 
+                   `Código da lista: <strong>${shareId}</strong><br><br>` +
+                   'Se o app não abrir, copie o código acima e abra manualmente no app.';
+           } else {
+               document.getElementById('status').textContent = 
+                   'Link inválido. Solicite um novo link de compartilhamento.';
+           }
+       </script>
+   </body>
+   </html>
